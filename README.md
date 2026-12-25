@@ -1,155 +1,190 @@
-<!-- ╔══════════════════════════════════════════════════════════════╗ -->
-<!--                          BANNER / БАННЕР                         -->
-<!--   Замените ссылку ниже на свой баннер: assets/banner.png         -->
-<!-- ╚══════════════════════════════════════════════════════════════╝ -->
+<a name="top"></a>
 
 <p align="center">
-  <img src="assets/banner.png" alt="VDL — Video Downloader" width="100%" />
-</p>
-
-<h1 align="center">VDL — Video Downloader</h1>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-7C5CDB" alt="version" />
-  <img src="https://img.shields.io/badge/license-MIT-9B7EF0" alt="license" />
-  <img src="https://img.shields.io/badge/platform-Windows-0078D6" alt="platform" />
-  <img src="https://img.shields.io/badge/Electron-React-61DAFB" alt="electron react" />
-  <img src="https://img.shields.io/badge/backend-Python%20FastAPI-3776AB" alt="python" />
-  <img src="https://img.shields.io/badge/engine-yt--dlp%20%2B%20FFmpeg-FF0000" alt="yt-dlp ffmpeg" />
+  <img src="assets/banner.png" width="100%" alt="VDL Web — загрузка видео и аудио, выбор качества, конвертер файлов и обновление баз">
 </p>
 
 <p align="center">
-  A desktop app for downloading videos from YouTube, VK, Dzen, RuTube and other platforms.<br>
-  Десктопное приложение для скачивания видео с YouTube, VK, Dzen, RuTube и других платформ.
+  <a href="https://github.com/wonderMoronWins/VDL/releases/latest/download/VDL-Web-Windows-x64.zip"><img src="assets/download.svg" width="330" alt="Скачать VDL Web для Windows x64"></a>
 </p>
 
 <p align="center">
-  <a href="#english">English</a> ·
-  <a href="#русский">Русский</a>
+  Windows 10 и 11 · 64 бита · Русский интерфейс · Без установки
 </p>
 
----
+<p align="center">
+  <a href="#start">Запуск</a>　·　<a href="#updates">Обновление баз</a>　·　<a href="#convert">Конвертер</a>　·　<a href="#help">Частые вопросы</a>　·　<a href="#source">Исходный код</a>
+</p>
 
-<a name="english"></a>
+# <img src="assets/logo.png" width="36" alt=""> VDL Web
 
-## English
+**Вставьте ссылку, выберите качество и сохраните видео или звуковую дорожку.** VDL открывается в браузере и работает на вашем компьютере. В одной вкладке можно скачать ролик, сменить формат файла и вернуться к ссылкам, которые вы отложили на потом.
 
-A clean, dark-themed desktop video downloader. Paste a link, pick quality and format, download. Built-in converter, download history and saved links.
+VDL распознаёт ссылки на YouTube, VK Видео, Rutube, Дзен, TikTok, Vimeo и другие площадки, которые [поддерживает yt-dlp](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md). Доступные форматы и качество зависят от конкретного ролика.
 
-### Features
+<a name="start"></a>
 
-- **Download** from YouTube, VK, Dzen, RuTube and more — pick resolution (up to 4K) or extract audio
-- **Live progress** with a large preview card and speed / ETA
-- **History** of downloads with thumbnails, format and size
-- **Saved links** — bookmark videos to download later, add links right from the section
-- **Converter** — convert video formats (MP4, WebM, MKV, AVI, MOV) or extract audio (MP3, AAC, FLAC, WAV, OGG) via FFmpeg
-- **Smart folder handling** — if the download folder is missing, the app offers to pick a new one before starting
-- **Completion sound + Windows notification** when a download finishes
-- **Dark theme** with purple accents
+## Первый запуск
 
-### Tech stack
+1. Скачайте [**VDL-Web-Windows-x64.zip**](https://github.com/wonderMoronWins/VDL/releases/latest/download/VDL-Web-Windows-x64.zip) из [последнего выпуска](https://github.com/wonderMoronWins/VDL/releases/latest). В архиве уже есть Node.js, Python, FFmpeg, FFprobe и движки загрузки.
+2. Нажмите правой кнопкой на архив и выберите **Извлечь всё**. Распакуйте архив в доступную для записи папку.
+3. Откройте распакованную папку **VDL** (например, `D:\VDL`) и дважды нажмите **`START.cmd`**. Если браузер не открылся, перейдите на [127.0.0.1:8766](http://127.0.0.1:8766/).
+4. Вставьте ссылку на один ролик и нажмите **Найти видео**. Выберите **Лучшее качество**, нужное разрешение или формат аудио, затем нажмите **Скачать**.
 
-| Layer | Technology |
-|-------|-----------|
-| UI | Electron + React + Tailwind CSS |
-| Backend | Python FastAPI (local, port 8765) |
-| Download engine | yt-dlp |
-| Media processing | FFmpeg |
-| Storage | SQLite (SQLAlchemy) |
+> **Важно.** Для запуска нужна сборка из раздела **Releases**. В архивах **Code → Download ZIP** и **Source code** нет папки `bin`. Оставьте окно VDL открытым на время работы. Когда все операции завершатся, нажмите в нём **Ctrl+C**.
 
-### Requirements
+![Главное окно VDL с полем для ссылки, выбором папки и версиями движков](assets/home.png)
 
-- [Node.js](https://nodejs.org/) 18+
-- [Python](https://www.python.org/downloads/release/python-3129/) 3.12
-- [FFmpeg](https://ffmpeg.org/download.html) (must be in PATH)
+По умолчанию файлы попадают в `VDL\Downloads`. Чтобы открыть папку в Проводнике, нажмите на её путь. **Выбрать папку** меняет место сохранения для новых загрузок и конвертаций. Уже скачанные файлы останутся на месте.
 
-### Installation & run (development)
+<a name="updates"></a>
 
-```bash
-# 1. Clone the repository
-git clone https://github.com/YOUR_USERNAME/VDL.git
-cd VDL
+## Как обновить базы
 
-# 2. Python environment
-py -3.12 -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
+Если ролик открывается на сайте, но VDL перестал находить видео или нужный формат, **сначала обновите базы**. Так в интерфейсе называются компоненты, которые разбирают ссылки и определяют, какие дорожки и форматы доступны. Когда сайт меняет способ выдачи видео, исправление часто появляется в новой версии движка.
 
-# 3. Node dependencies
+![Пример уведомления «Есть обновления». Стрелка показывает переход с установленной версии на доступную.](assets/update.png)
+
+_На снимке показан пример обновления Stable. Номера версий у вас могут отличаться._
+
+1. Откройте вкладку **Загрузчик** и найдите под папкой сохранения блок **Движки загрузки**. Стрелка между номерами показывает установленную и доступную версии.
+2. Нажмите **Обновить все базы**. VDL проверит все три компонента и скачает только те, которые требуют обновления. Оставьте окно программы открытым.
+3. Проверьте результат у каждого движка. Галочка рядом с версией означает успешную замену. Если один источник недоступен, остальные компоненты обновляются независимо.
+4. Снова нажмите **Найти видео**, чтобы получить свежий список форматов.
+
+**Проверка при открытии ничего не устанавливает.** По умолчанию VDL проверяет наличие новых версий при загрузке страницы. Отключить проверку можно в **Настройки → Проверять обновления при открытии**. Кнопка ручного обновления продолжит работать.
+
+### Что обновляется и откуда
+
+| Компонент | Когда используется | Куда устанавливается |
+| :--- | :--- | :--- |
+| [yt-dlp Stable](https://github.com/yt-dlp/yt-dlp/releases) | Основная версия для большинства сайтов | `bin\yt-dlp.exe` |
+| [yt-dlp Nightly](https://github.com/yt-dlp/yt-dlp-nightly-builds/releases) | Сборка того же проекта с более свежими изменениями | `bin\yt-dlp-nightly.exe` |
+| [PyTubeFix](https://pypi.org/project/pytubefix/) | Независимый вариант для отдельных публичных роликов YouTube по HTTPS | `bin\pytubefix\` |
+
+В режиме **Авто** поиск начинается со Stable. При технической ошибке VDL пробует Nightly, а для публичного ролика YouTube может затем попробовать PyTubeFix. Для скачивания VDL сначала использует движок, который нашёл ролик. При переключении загрузка начинается заново.
+
+Выбрать один компонент можно в **Настройки → Движок загрузки**. После смены режима повторите поиск. При запросе авторизации, отказе в доступе или защите DRM автоматическое переключение прекращается.
+
+<details>
+<summary><strong>Как VDL проверяет обновление и как вернуть предыдущую версию</strong></summary>
+
+VDL загружает пакет во временную папку, сверяет размер и контрольную сумму SHA-256 с данными источника, затем проверяет запуск и номер версии. Если проверка после замены завершится ошибкой, программа попытается восстановить прежний компонент.
+
+Если новая версия запускается, но работает хуже, можно откатить один компонент вручную. Например, для Stable выполните следующие действия.
+
+1. Закройте VDL. В Проводнике включите отображение расширений файлов.
+2. В папке `bin` убедитесь, что рядом с `yt-dlp.exe` есть `yt-dlp.exe.previous`.
+3. Переименуйте `yt-dlp.exe` в `yt-dlp.exe.new`, затем `yt-dlp.exe.previous` в `yt-dlp.exe`.
+4. Запустите `START.cmd` и проверьте ролик. До выхода исправления можно оставить проверку версий включённой и отложить установку.
+
+Для Nightly аналогично используется `yt-dlp-nightly.exe.previous`, для PyTubeFix — папка `pytubefix.previous`. Если резервной копии нет, оставьте текущие файлы на месте и распакуйте готовый выпуск в отдельную папку.
+
+</details>
+
+<details>
+<summary><strong>Как обновить саму программу</strong></summary>
+
+Кнопка обновления баз не меняет интерфейс VDL, сервер, Node.js, Python, его зависимости, FFmpeg и FFprobe. Если для работы движка понадобились новые зависимости, скачайте свежую [сборку VDL](https://github.com/wonderMoronWins/VDL/releases) и распакуйте её отдельно. Закройте старую версию и запустите новую. При необходимости снова выберите папку сохранения. Перед удалением старой копии проверьте её папку `Downloads`.
+
+</details>
+
+<a name="convert"></a>
+
+## Конвертер
+
+Откройте **Конвертер**, перетащите файл в окно, выберите выходной формат и нажмите **Конвертировать**. Например, чтобы сохранить только звук из MP4, выберите **MP3**. Файл обрабатывается локально через FFmpeg. Интернет для конвертации не нужен.
+
+| Результат | Доступные форматы |
+| :--- | :--- |
+| Видео | MP4, WebM, MKV, MOV, AVI |
+| Аудио | MP3, M4A, AAC, WAV, FLAC, OGG |
+
+<details>
+<summary>Показать пример конвертации MP4 в WebM</summary>
+
+![Файл sample.mp4 выбран для преобразования в WebM](assets/convert.png)
+
+</details>
+
+## История, закладки и настройки
+
+| Задача | Как это сделать |
+| :--- | :--- |
+| Сохранить ссылку на потом | Нажмите значок закладки в результате поиска или откройте **Сохранённые → Добавить**. |
+| Найти скачанный ролик | Откройте **История** и введите часть названия или ссылки. Очистка истории оставит файлы на диске. |
+| Выбирать папку каждый раз | Включите **Настройки → Спрашивать папку перед каждым сохранением**. |
+| Задать путь вручную | Откройте **Настройки → Указать путь вручную**, введите полный путь к существующей папке и нажмите **Сохранить путь**. |
+
+Адрес сервера — `127.0.0.1:8766`. Он доступен только на этом компьютере. Путь к папке сохраняется в `vdl-settings.json` рядом с `START.cmd`. История, закладки и остальные настройки хранятся в текущем профиле браузера. При переносе папки VDL на другой компьютер они останутся в прежнем браузере.
+
+<a name="help"></a>
+
+## Частые вопросы
+
+<details>
+<summary><strong>Почему качество ниже выбранного?</strong></summary>
+
+Заданное разрешение служит верхней границей. Если у источника есть только 720p, выбор 1080p не увеличит детализацию. При раздельной передаче видео и звука VDL объединяет дорожки через FFmpeg. Если нужен конкретный контейнер, используйте конвертер.
+
+</details>
+
+<details>
+<summary><strong>Что делать, если YouTube просит войти?</strong></summary>
+
+Для обычного поиска Firefox не требуется. Для входа установите [Firefox для Windows](https://www.mozilla.org/firefox/new/) в стандартную папку.
+
+1. Вставьте ссылку на один ролик YouTube и выберите **Вход через Firefox → Открыть Firefox**.
+2. Войдите на сайте YouTube в открывшемся окне и закройте его.
+3. Нажмите **Найти с моим входом**. Это разрешает yt-dlp использовать cookies отдельного профиля для выбранного ролика. В режиме **Авто** с входом используется только Stable.
+
+Профиль хранится в `%LOCALAPPDATA%\VDL-Local\Firefox-YouTube`. Не передавайте его другим людям. Чтобы выйти из аккаунта, откройте то же окно через VDL и выйдите на сайте YouTube. Вход не гарантирует доступ к видео и может повлечь ограничения аккаунта. [Подробнее в справке yt-dlp](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#youtube).
+
+</details>
+
+<details>
+<summary><strong>Что делать при ошибке проверки или загрузки?</strong></summary>
+
+Посмотрите сообщение под названием конкретного движка. Для обновлений нужны доступ к GitHub и PyPI, свободное место и права на запись в папку VDL. Если проверка не удалась, повторите её позднее. При ошибке контрольной суммы не заменяйте файлы вручную из случайных источников.
+
+Для проверки загрузки вставьте [ссылку на тестовый ролик MDN](https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4) и выберите **Лучшее качество**. Если он скачивается, проверьте, открывается ли нужный ролик в браузере и ведёт ли ссылка на отдельную запись. Плейлисты, прямые эфиры и материалы с DRM не поддерживаются.
+
+</details>
+
+<details>
+<summary><strong>Вкладка не открывается или порт 8766 занят</strong></summary>
+
+Проверьте, запущен ли VDL в другом окне. Откройте [локальную страницу](http://127.0.0.1:8766/) или остановите предыдущий экземпляр через **Ctrl+C** и снова запустите `START.cmd`. Открытие `web/index.html` напрямую не запустит сервер.
+
+</details>
+
+<a name="source"></a>
+
+## Исходный код
+
+В `server.mjs` находятся локальный сервер, управление загрузками и обновление движков. Файл `bridge.py` связывает сервер с PyTubeFix. Исходники интерфейса на React лежат в `source/`, готовая браузерная версия — в `web/`.
+
+Для запуска из репозитория в Windows скопируйте папку `bin` из распакованного [выпуска](https://github.com/wonderMoronWins/VDL/releases/latest) рядом с `START.cmd` и запустите его. Папка `bin` исключена из Git.
+
+<details>
+<summary>Пересборка интерфейса после изменения JSX</summary>
+
+Для разработки понадобятся Node.js и npm. Из корня репозитория выполните команды по очереди.
+
+```powershell
+cd source
 npm install
-
-# 4. Run
-npm run dev
+npm run build
 ```
 
-The Python backend starts automatically together with the app.
+Команда сборки создаст `web/app.js`. Обновите вкладку VDL. Стили находятся в `web/style.css`.
 
-### License
+</details>
 
-Released under the [MIT License](LICENSE).
+Код VDL распространяется по [лицензии MIT](LICENSE). У сторонних компонентов свои лицензии. [Список компонентов и ссылки на исходники](web/licenses.txt) · [Тексты лицензий](licenses/).
 
----
-
-<a name="русский"></a>
-
-## Русский
-
-Аккуратный видеозагрузчик в тёмной теме. Вставьте ссылку, выберите качество и формат, скачайте. Встроенный конвертер, история загрузок и сохранённые ссылки.
-
-### Возможности
-
-- **Скачивание** с YouTube, VK, Dzen, RuTube и др. — выбор разрешения (до 4K) или извлечение аудио
-- **Живой прогресс** с большим превью и скоростью / оставшимся временем
-- **История** загрузок с превью, форматом и размером
-- **Сохранённые ссылки** — закладки для скачивания позже, добавление ссылок прямо в разделе
-- **Конвертер** — смена формата видео (MP4, WebM, MKV, AVI, MOV) или извлечение аудио (MP3, AAC, FLAC, WAV, OGG) через FFmpeg
-- **Умная обработка папок** — если папка загрузок удалена, приложение предложит выбрать новую перед стартом
-- **Звук + уведомление Windows** при завершении загрузки
-- **Тёмная тема** с фиолетовыми акцентами
-
-### Технологии
-
-| Слой | Технология |
-|------|-----------|
-| Интерфейс | Electron + React + Tailwind CSS |
-| Бэкенд | Python FastAPI (локально, порт 8765) |
-| Движок загрузки | yt-dlp |
-| Обработка медиа | FFmpeg |
-| Хранилище | SQLite (SQLAlchemy) |
-
-### Требования
-
-- [Node.js](https://nodejs.org/) 18+
-- [Python](https://www.python.org/downloads/release/python-3129/) 3.12
-- [FFmpeg](https://ffmpeg.org/download.html) (должен быть в PATH)
-
-### Установка и запуск (разработка)
-
-```bash
-# 1. Клонировать репозиторий
-git clone https://github.com/ВАШ_ЛОГИН/VDL.git
-cd VDL
-
-# 2. Окружение Python
-py -3.12 -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-
-# 3. Node-зависимости
-npm install
-
-# 4. Запуск
-npm run dev
-```
-
-Python-бэкенд запускается автоматически вместе с приложением.
-
-### Лицензия
-
-Распространяется под [лицензией MIT](LICENSE).
-
----
+Используйте VDL только для материалов, которые вам разрешено скачивать.
 
 <p align="center">
-  <sub>Made with Electron · React · Python · yt-dlp · FFmpeg</sub>
+  <a href="#top">Наверх ↑</a>　·　<a href="https://github.com/wonderMoronWins/VDL/releases">Все выпуски</a>　·　<a href="https://github.com/wonderMoronWins/VDL/issues">Сообщить об ошибке</a>
 </p>

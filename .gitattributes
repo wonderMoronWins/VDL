@@ -1,0 +1,8 @@
+* text=auto
+*.cmd text eol=crlf
+*.md text eol=lf
+*.svg text eol=lf
+*.png binary
+*.jpg binary
+web/app.js linguist-generated=true
+licenses/** linguist-vendored=true

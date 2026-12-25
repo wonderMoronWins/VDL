@@ -1,39 +1,24 @@
-# ─── Зависимости (генерируются заново) ───
-node_modules/
-venv/
-.venv/
-__pycache__/
-*.pyc
-
-# ─── Сборка ───
-dist/
-dist-electron/
-build/
-backend-build/
-*.spec
-
-# ─── Тяжёлые бинарники (не хранятся в git, скачиваются отдельно) ───
-bin/
+# Компоненты из выпуска и локальные данные
+/bin/
+/Downloads/
+/vdl-settings.json
+/vdl-settings.json.*.tmp
+.vdl-*/
+*.previous
+*.part
+*.zip
 *.exe
-
-# ─── Личные данные пользователя (не должны попадать в репозиторий) ───
-vdl.db
-settings.json
-
-# ─── Электрон / системное ───
-.DS_Store
-Thumbs.db
+*.dll
+*.pyd
+# Среда разработки
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
 *.log
-npm-debug.log*
-
-# ─── IDE ───
 .vscode/
 .idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-
-# ─── Локальные переменные окружения ───
-.env
-.env.local
+Thumbs.db
+.DS_Store
