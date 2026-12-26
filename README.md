@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/wonderMoronWins/VDL/releases/latest/download/VDL-Web-Windows-x64.zip"><img src="assets/download.svg" width="330" alt="Скачать VDL Web для Windows x64"></a>
+  <a href="https://github.com/wonderMoronWins/VDL/releases/latest/download/VDL.zip"><img src="assets/download.svg" width="330" alt="Скачать VDL Web для Windows x64"></a>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@ VDL распознаёт ссылки на YouTube, VK Видео, Rutube, Дз�
 
 ## Первый запуск
 
-1. Скачайте [**VDL-Web-Windows-x64.zip**](https://github.com/wonderMoronWins/VDL/releases/latest/download/VDL-Web-Windows-x64.zip) из [последнего выпуска](https://github.com/wonderMoronWins/VDL/releases/latest). В архиве уже есть Node.js, Python, FFmpeg, FFprobe и движки загрузки.
+1. Скачайте [**VDL.zip**](https://github.com/wonderMoronWins/VDL/releases/latest/download/VDL.zip) из [последнего выпуска](https://github.com/wonderMoronWins/VDL/releases/latest). В архиве уже есть Node.js, Python, FFmpeg, FFprobe и движки загрузки.
 2. Нажмите правой кнопкой на архив и выберите **Извлечь всё**. Распакуйте архив в доступную для записи папку.
 3. Откройте распакованную папку **VDL** (например, `D:\VDL`) и дважды нажмите **`START.cmd`**. Если браузер не открылся, перейдите на [127.0.0.1:8766](http://127.0.0.1:8766/).
 4. Вставьте ссылку на один ролик и нажмите **Найти видео**. Выберите **Лучшее качество**, нужное разрешение или формат аудио, затем нажмите **Скачать**.
